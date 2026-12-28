@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Backend is a separate Laravel REST API (PHP 8.3+, MySQL 8+).** Never enable Lovable Cloud, Supabase, Firebase or PostgreSQL, and never add server functions or `/api` routes for app data: the user builds the backend separately.
+- **All data goes through `src/lib/api/client.ts`**, with paths listed in `src/lib/api/endpoints.ts` and the base URL from `VITE_API_BASE_URL` (`src/config/env.ts`). Why: one place for CSRF, errors and session expiry.
+- **Auth is Laravel Sanctum cookie sessions.** Never store passwords, tokens or secrets in localStorage/sessionStorage; the user lives in memory via `src/features/auth/auth-context.tsx`. Do not use Lovable Auth.
+- **Routing is TanStack Router** (fixed by the platform) although the brief names React Router. Protected pages live under `src/routes/_authenticated/`; role checks use `RequireRole` and `src/features/auth/access.ts`. Frontend guards are UX only.
+- **Structure:** `src/features/<module>/` for module logic and components, `src/components/{brand,form,layout,ui}` for shared UI, `src/types/` for API-facing types, `src/config/` for configuration.
+- **No fake data or fake success.** Preview-only fixtures go in `src/dev-fixtures/` and are labelled as such in the UI; payroll calculation rules stay configurable, never invented.
+- **Design tokens live in `src/styles.css`**; components use tokens, never raw colours.
