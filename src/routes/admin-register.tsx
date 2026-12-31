@@ -13,8 +13,8 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { registerAdmin } from "@/features/auth/auth.service";
 import { toApiError } from "@/lib/api/errors";
 
-const TITLE = "Create admin account | GoDigital Workspace Control Center";
-const DESCRIPTION = "Request an administrator account for the GoDigital Workspace Control Center.";
+const TITLE = "Create admin account | Appel Groups Workspace";
+const DESCRIPTION = "Request an administrator account for the Appel Groups Workspace.";
 
 export const Route = createFileRoute("/admin-register")({
   head: () => ({
@@ -101,7 +101,7 @@ function AdminRegisterPage() {
         <header className="space-y-2">
           <h1 className="text-3xl font-extrabold text-navy">Create Admin Account</h1>
           <p className="text-sm text-muted-foreground">
-            For HR and management staff who run the GoDigital workspace.
+            For HR and management staff who run the APPEL GROUPS workspace.
           </p>
         </header>
         <form onSubmit={onSubmit} noValidate className="space-y-6">
@@ -127,7 +127,7 @@ function AdminRegisterPage() {
             label="Work Email"
             icon={Mail}
             type="email"
-            placeholder="you@godigital.com"
+            placeholder="you@appelgroups.com"
             autoComplete="email"
             autoCapitalize="none"
             spellCheck={false}
@@ -162,7 +162,7 @@ function AdminRegisterPage() {
           </Button>
         </form>
         <Link
-          to="/"
+          to="/login"
           search={{ portal: "admin" }}
           className="flex items-center justify-center gap-2 border-t pt-6 text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >

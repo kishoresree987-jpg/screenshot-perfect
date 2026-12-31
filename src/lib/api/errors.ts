@@ -12,8 +12,8 @@ export type ApiErrorKind =
 
 const DEFAULT_MESSAGES: Record<ApiErrorKind, string> = {
   not_configured:
-    "This workspace isn't connected to the GoDigital server yet, so nothing can be sent.",
-  network: "We couldn't reach the GoDigital server. Check your connection and try again.",
+    "This workspace isn't connected to the APPEL GROUPS server yet, so nothing can be sent.",
+  network: "We couldn't reach the APPEL GROUPS server. Check your connection and try again.",
   validation: "Some details need your attention.",
   unauthenticated: "Your sign-in details were not accepted.",
   forbidden: "You don't have permission to do that.",

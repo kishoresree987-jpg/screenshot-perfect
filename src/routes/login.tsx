@@ -1,0 +1,55 @@
+import { createFileRoute, Navigate } from "@tanstack/react-router";
+
+import { portalHomeFor } from "@/features/auth/access";
+import { useAuth } from "@/features/auth/auth-context";
+import { AuthShell } from "@/features/auth/components/auth-shell";
+import { LoginCard } from "@/features/auth/components/login-card";
+import type { Portal } from "@/types/auth";
+
+export const Route = createFileRoute("/login")({
+  validateSearch: (search: Record<string, unknown>): { portal?: "admin" } =>
+    search["portal"] === "admin" ? { portal: "admin" } : {},
+  head: () => ({
+    meta: [
+      { title: "Sign in | Appel Groups Workspace" },
+      {
+        name: "description",
+        content:
+          "Sign in to the Appel Groups Workspace — Company Workspace Management & HRMS.",
+      },
+      { property: "og:title", content: "Sign in | Appel Groups Workspace" },
+      {
+        property: "og:description",
+        content:
+          "Sign in to the Appel Groups Workspace — Company Workspace Management & HRMS.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: LoginPage,
+});
+
+function LoginPage() {
+  const { user } = useAuth();
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const portal: Portal = search.portal ?? "employee";
+
+  if (user) return <Navigate to={portalHomeFor(user.role)} replace />;
+
+  return (
+    <AuthShell>
+      <LoginCard
+        portal={portal}
+        onPortalChange={(next) =>
+          void navigate({
+            to: ".",
+            search: next === "admin" ? { portal: "admin" } : {},
+            replace: true,
+          })
+        }
+      />
+    </AuthShell>
+  );
+}

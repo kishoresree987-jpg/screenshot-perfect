@@ -24,10 +24,10 @@ const HIGHLIGHTS = [
 function BrandBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute -left-24 -top-24 size-96 rounded-full bg-primary/30 blur-3xl" />
-      <div className="absolute -bottom-32 right-0 size-80 rounded-full bg-teal/20 blur-3xl" />
+      <div className="absolute -left-24 -top-24 size-96 rounded-full bg-white/10 blur-3xl" />
+      <div className="absolute -bottom-32 right-0 size-80 rounded-full bg-black/15 blur-3xl" />
       <svg
-        className="absolute inset-0 size-full text-navy-foreground"
+        className="absolute inset-0 size-full text-white"
         preserveAspectRatio="xMaxYMax slice"
         viewBox="0 0 800 900"
       >
@@ -62,40 +62,40 @@ interface AuthShellProps {
 /** Split-screen layout shared by sign-in, password reset and admin sign-up. */
 export function AuthShell({ children }: AuthShellProps) {
   return (
-    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-      <aside className="relative hidden flex-col justify-between bg-navy-gradient p-12 text-navy-foreground lg:flex xl:p-16">
+    <div className="grid min-h-screen grid-cols-1 bg-[var(--page-tint)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+      <aside className="relative hidden flex-col justify-between bg-[var(--brand-primary)] p-12 text-white lg:flex xl:p-16">
         <BrandBackdrop />
         <Logo tone="light" className="relative" />
 
         <div className="relative max-w-lg space-y-6">
-          <p className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/15 bg-navy-foreground/5 px-3 py-1 text-xs font-medium tracking-wide text-navy-foreground/80">
-            <span className="size-1.5 rounded-full bg-teal" />
-            {appConfig.product}
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium tracking-wide text-white/90">
+            <span className="size-1.5 rounded-full bg-white" />
+            {appConfig.subtitle}
           </p>
-          <h2 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
+          <h2 className="font-poppins text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
             One workspace for
             <br />
             every working day.
           </h2>
-          <p className="max-w-md text-base leading-relaxed text-navy-foreground/70">
+          <p className="max-w-md text-base leading-relaxed text-white/80">
             {appConfig.description}
           </p>
           <ul className="space-y-4 pt-4">
             {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex items-center gap-4">
-                <span className="grid size-10 shrink-0 place-content-center rounded-lg border border-navy-foreground/15 bg-navy-foreground/5">
-                  <Icon className="size-5 text-teal" aria-hidden="true" />
+                <span className="grid size-10 shrink-0 place-content-center rounded-lg border border-white/20 bg-white/10">
+                  <Icon className="size-5 text-white" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold">{title}</span>
-                  <span className="block text-sm text-navy-foreground/60">{text}</span>
+                  <span className="block text-sm text-white/75">{text}</span>
                 </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative text-xs text-navy-foreground/50">
+        <p className="relative text-xs text-white/60">
           © 2026 {appConfig.company}. Authorised personnel only.
         </p>
       </aside>

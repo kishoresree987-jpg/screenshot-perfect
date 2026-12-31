@@ -82,7 +82,7 @@ export function LoginForm({ portal }: { portal: Portal }) {
         id={`${portal}-login`}
         label="Email or Username"
         icon={UserRound}
-        placeholder={portal === "admin" ? "admin@godigital.com" : "you@godigital.com"}
+        placeholder={portal === "admin" ? "admin@appelgroups.com" : "you@appelgroups.com"}
         autoComplete="username"
         autoCapitalize="none"
         spellCheck={false}

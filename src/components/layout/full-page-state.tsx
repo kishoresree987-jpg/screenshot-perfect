@@ -1,12 +1,20 @@
 import { LoaderCircle } from "lucide-react";
 import type { ReactNode } from "react";
 
-/** Centered loading screen used while the session is being checked. */
+import { Logo } from "@/components/brand/logo";
+
+/** Centered branded loading screen used while the session is being checked. */
 export function FullPageLoader({ label }: { label: string }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4" role="status">
-      <LoaderCircle className="size-8 animate-spin text-primary" aria-hidden="true" />
-      <p className="text-sm text-muted-foreground">{label}</p>
+    <div
+      className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-4"
+      role="status"
+    >
+      <Logo />
+      <div className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
+        <LoaderCircle className="size-4 animate-spin text-primary" aria-hidden="true" />
+        <p>{label}</p>
+      </div>
     </div>
   );
 }

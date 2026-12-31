@@ -12,8 +12,8 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { requestPasswordReset } from "@/features/auth/auth.service";
 import { toApiError } from "@/lib/api/errors";
 
-const TITLE = "Reset password | GoDigital Workspace Control Center";
-const DESCRIPTION = "Request a password reset link for your GoDigital workspace account.";
+const TITLE = "Reset password | Appel Groups Workspace";
+const DESCRIPTION = "Request a password reset link for your Appel Groups Workspace account.";
 
 export const Route = createFileRoute("/forgot-password")({
   head: () => ({
@@ -81,7 +81,7 @@ function ForgotPasswordPage() {
             id="reset-login"
             label="Email or Username"
             icon={UserRound}
-            placeholder="you@godigital.com"
+            placeholder="you@appelgroups.com"
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
@@ -100,7 +100,7 @@ function ForgotPasswordPage() {
           </Button>
         </form>
         <Link
-          to="/"
+          to="/login"
           className="flex items-center justify-center gap-2 border-t pt-6 text-sm font-semibold text-primary underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />

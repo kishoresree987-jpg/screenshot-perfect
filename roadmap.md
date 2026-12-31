@@ -1,7 +1,9 @@
-# Roadmap
+# Roadmap — APPEL GROUPS Workspace
 
-- [x] Milestone 1: design system, project structure, login page — awaiting the user's review
-- [ ] Milestone 2: employee home dashboard — waits for the user's review of milestone 1
-- [ ] Milestone 3: admin HRMS dashboard, then remaining modules one by one — waits for review of milestone 2
-- [ ] Login and employee home reference screenshots — waiting on the user (two of three uploads were unrelated)
-- [ ] Real GoDigital logo file — waiting on the user
+- [x] Phase 1: Existing project audit, branding scan, baseline TSC & Vitest check
+- [x] Phase 2: APPEL GROUPS branding foundation, custom architectural "A" logo mark, favicon, auth shell & metadata
+- [ ] Phase 3: Full frontend workspace shell, Admin HRMS Portal (13 sections) & Employee Portal (10 sections)
+- [ ] Phase 4: Laravel 11+ REST API & MySQL 8+ database (requires XAMPP / PHP 8.3+ / Composer)
+- [ ] Phase 5: Frontend ↔ Laravel API integration
+- [ ] Phase 6: Testing, verification & responsive QA
+- [ ] Optional: Reference screenshots & official APPEL GROUPS vector logo asset (if supplied later)

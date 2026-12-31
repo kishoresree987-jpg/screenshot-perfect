@@ -11,8 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { AuthProvider } from "../features/auth/auth-context";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AuthProvider } from "@/features/auth/auth-context";
+import { reportLovableError } from "@/lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -82,18 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GoDigital Workspace Control Center" },
+      { title: "Appel Groups Workspace" },
       {
         name: "description",
         content:
-          "Attendance, tasks, payroll and client work for the GoDigital team in one secure workspace.",
+          "APPEL GROUPS — Company Workspace Management & HRMS. Attendance, tasks, payroll, SOPs and client work in one secure workspace.",
       },
-      { name: "author", content: "GoDigital" },
-      { property: "og:title", content: "GoDigital Workspace Control Center" },
+      { name: "author", content: "APPEL GROUPS" },
+      { property: "og:title", content: "Appel Groups Workspace" },
       {
         property: "og:description",
         content:
-          "Attendance, tasks, payroll and client work for the GoDigital team in one secure workspace.",
+          "APPEL GROUPS — Company Workspace Management & HRMS. Attendance, tasks, payroll, SOPs and client work in one secure workspace.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Poppins:wght@400;600;700;800&display=swap",
       },
     ],
   }),
@@ -119,6 +119,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // In the Apache static SPA build, index.html already owns <html>/<head>/<body>.
+  if (import.meta.env["VITE_SPA_BUILD"] === "true") {
+    return <>{children}</>;
+  }
+
   return (
     <html lang="en">
       <head>

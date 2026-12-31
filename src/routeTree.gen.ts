@@ -12,9 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AdminRegisterRouteImport } from './routes/admin-register'
+import { Route as AttendanceRouteImport } from './routes/attendance'
+import { Route as ClientRepositoryRouteImport } from './routes/client-repository'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SopRulesRouteImport } from './routes/sop-rules'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedEmployeeRouteImport } from './routes/_authenticated/employee'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin_.dashboard'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,9 +37,39 @@ const AdminRegisterRoute = AdminRegisterRouteImport.update({
   path: '/admin-register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AttendanceRoute = AttendanceRouteImport.update({
+  id: '/attendance',
+  path: '/attendance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientRepositoryRoute = ClientRepositoryRouteImport.update({
+  id: '/client-repository',
+  path: '/client-repository',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SopRulesRoute = SopRulesRouteImport.update({
+  id: '/sop-rules',
+  path: '/sop-rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -45,51 +82,114 @@ const AuthenticatedEmployeeRoute = AuthenticatedEmployeeRouteImport.update({
   path: '/employee',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/admin_/dashboard',
+    path: '/admin/dashboard',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin-register': typeof AdminRegisterRoute
+  '/attendance': typeof AttendanceRoute
+  '/client-repository': typeof ClientRepositoryRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/reports': typeof ReportsRoute
+  '/sop-rules': typeof SopRulesRoute
+  '/tasks': typeof TasksRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/employee': typeof AuthenticatedEmployeeRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin-register': typeof AdminRegisterRoute
+  '/attendance': typeof AttendanceRoute
+  '/client-repository': typeof ClientRepositoryRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/reports': typeof ReportsRoute
+  '/sop-rules': typeof SopRulesRoute
+  '/tasks': typeof TasksRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/employee': typeof AuthenticatedEmployeeRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/admin-register': typeof AdminRegisterRoute
+  '/attendance': typeof AttendanceRoute
+  '/client-repository': typeof ClientRepositoryRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/reports': typeof ReportsRoute
+  '/sop-rules': typeof SopRulesRoute
+  '/tasks': typeof TasksRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/employee': typeof AuthenticatedEmployeeRoute
+  '/_authenticated/admin_/dashboard': typeof AuthenticatedAdminDashboardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/admin-register' | '/forgot-password' | '/admin' | '/employee'
+    | '/'
+    | '/admin-register'
+    | '/attendance'
+    | '/client-repository'
+    | '/forgot-password'
+    | '/login'
+    | '/reports'
+    | '/sop-rules'
+    | '/tasks'
+    | '/admin'
+    | '/employee'
+    | '/admin/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin-register' | '/forgot-password' | '/admin' | '/employee'
+  to:
+    | '/'
+    | '/admin-register'
+    | '/attendance'
+    | '/client-repository'
+    | '/forgot-password'
+    | '/login'
+    | '/reports'
+    | '/sop-rules'
+    | '/tasks'
+    | '/admin'
+    | '/employee'
+    | '/admin/dashboard'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/admin-register'
+    | '/attendance'
+    | '/client-repository'
     | '/forgot-password'
+    | '/login'
+    | '/reports'
+    | '/sop-rules'
+    | '/tasks'
     | '/_authenticated/admin'
     | '/_authenticated/employee'
+    | '/_authenticated/admin_/dashboard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AdminRegisterRoute: typeof AdminRegisterRoute
+  AttendanceRoute: typeof AttendanceRoute
+  ClientRepositoryRoute: typeof ClientRepositoryRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  ReportsRoute: typeof ReportsRoute
+  SopRulesRoute: typeof SopRulesRoute
+  TasksRoute: typeof TasksRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -115,11 +215,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/attendance': {
+      id: '/attendance'
+      path: '/attendance'
+      fullPath: '/attendance'
+      preLoaderRoute: typeof AttendanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client-repository': {
+      id: '/client-repository'
+      path: '/client-repository'
+      fullPath: '/client-repository'
+      preLoaderRoute: typeof ClientRepositoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forgot-password': {
       id: '/forgot-password'
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sop-rules': {
+      id: '/sop-rules'
+      path: '/sop-rules'
+      fullPath: '/sop-rules'
+      preLoaderRoute: typeof SopRulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -136,17 +278,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEmployeeRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/admin_/dashboard': {
+      id: '/_authenticated/admin_/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedEmployeeRoute: typeof AuthenticatedEmployeeRoute
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedEmployeeRoute: AuthenticatedEmployeeRoute,
+  AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -157,7 +308,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AdminRegisterRoute: AdminRegisterRoute,
+  AttendanceRoute: AttendanceRoute,
+  ClientRepositoryRoute: ClientRepositoryRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  ReportsRoute: ReportsRoute,
+  SopRulesRoute: SopRulesRoute,
+  TasksRoute: TasksRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

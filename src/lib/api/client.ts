@@ -45,7 +45,13 @@ function readCookie(name: string): string | null {
 }
 
 function buildUrl(path: string, query?: Record<string, QueryValue>): string {
-  const url = new URL(`${env.apiBaseUrl}${path}`);
+  const base =
+    env.apiBaseUrl.length > 0
+      ? env.apiBaseUrl
+      : typeof window !== "undefined"
+        ? window.location.origin
+        : "http://localhost:8081";
+  const url = new URL(`${base}${path}`);
   if (query) {
     for (const [key, value] of Object.entries(query)) {
       if (value !== undefined) url.searchParams.set(key, String(value));

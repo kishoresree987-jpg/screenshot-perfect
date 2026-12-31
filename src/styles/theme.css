@@ -1,0 +1,15 @@
+/*
+ * APPEL GROUPS — Shared Red & White Brand Theme Variables
+ */
+:root {
+  --brand-primary: #d10f2f;
+  --brand-primary-hover: #a80c26;
+  --brand-tint: #fdecef;
+  --surface-bg: #ffffff;
+  --page-tint: #faf7f7;
+  --text-main: #1c0a0d;
+  --text-muted: #6f5f62;
+  --status-urgent: #8e0a20;
+  --border-soft: #efe6e8;
+  --shadow-card-soft: 0 6px 24px -16px rgba(28, 10, 13, 0.14);
+}

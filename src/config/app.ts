@@ -1,10 +1,11 @@
 export const appConfig = {
-  company: "GoDigital",
-  product: "Workspace Control Center",
+  company: "APPEL GROUPS",
+  product: "Appel Groups Workspace",
+  subtitle: "Company Workspace Management & HRMS",
   description:
-    "Attendance, tasks, payroll and client work for the GoDigital team, managed in one secure workspace.",
+    "Attendance, tasks, payroll, SOPs and client work for APPEL GROUPS, managed in one secure workspace.",
   support: {
-    // Placeholder address: replace with the real GoDigital support mailbox.
-    email: "support@godigital.example",
+    // Placeholder address: replace with the real APPEL GROUPS support mailbox.
+    email: "support@appelgroups.example",
   },
 } as const;

@@ -3,6 +3,7 @@ import { ShieldCheck, UserRound } from "lucide-react";
 
 import { FormAlert } from "@/components/form/form-alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { appConfig } from "@/config/app";
 import type { Portal } from "@/types/auth";
 
 import { useAuth } from "../auth-context";
@@ -24,13 +25,13 @@ export function LoginCard({ portal, onPortalChange }: LoginCardProps) {
       <header className="space-y-2">
         <h1 className="text-3xl font-extrabold text-navy">Welcome back</h1>
         <p className="text-sm text-muted-foreground">
-          Sign in to your GoDigital workspace to continue.
+          Sign in to your {appConfig.product} to continue.
         </p>
       </header>
 
       {status === "unconfigured" ? (
         <FormAlert tone="info" title="Server not connected yet">
-          Sign-in will work once this app is pointed at the GoDigital server.
+          Sign-in will work once this app is pointed at the APPEL GROUPS server.
         </FormAlert>
       ) : null}
       {status === "unavailable" ? (
@@ -70,7 +71,7 @@ export function LoginCard({ portal, onPortalChange }: LoginCardProps) {
       </Tabs>
 
       <p className="border-t pt-6 text-center text-sm text-muted-foreground">
-        Setting up GoDigital for the first time?{" "}
+        Setting up APPEL GROUPS for the first time?{" "}
         <Link
           to="/admin-register"
           className="font-semibold text-primary underline-offset-4 hover:underline"

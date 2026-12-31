@@ -6,10 +6,10 @@ import { RequireRole } from "@/features/auth/components/require-role";
 export const Route = createFileRoute("/_authenticated/employee")({
   head: () => ({
     meta: [
-      { title: "Employee Portal | GoDigital Workspace Control Center" },
-      { name: "description", content: "Your GoDigital employee workspace." },
-      { property: "og:title", content: "Employee Portal | GoDigital Workspace Control Center" },
-      { property: "og:description", content: "Your GoDigital employee workspace." },
+      { title: "Employee Portal | Appel Groups Workspace" },
+      { name: "description", content: "Your APPEL GROUPS employee workspace." },
+      { property: "og:title", content: "Employee Portal | Appel Groups Workspace" },
+      { property: "og:description", content: "Your APPEL GROUPS employee workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
