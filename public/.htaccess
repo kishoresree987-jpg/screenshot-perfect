@@ -1,0 +1,14 @@
+# APPEL GROUPS – SPA fallback for Apache (XAMPP)
+# Every request that is not a real file or directory is served index.html,
+# so TanStack Router can handle all client-side routes including /admin/dashboard.
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Fall back to index.html for all other paths
+RewriteRule ^ index.html [L]

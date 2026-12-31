@@ -1,13 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { adminApi } from "@/features/admin/admin.service";
-import { ADMIN_SECTION_LABELS, type AdminSectionId } from "@/features/admin/admin-nav";
-import { AdminOverview } from "@/features/admin/components/admin-overview";
-import { AdminSectionView } from "@/features/admin/components/admin-section-view";
 import { AdminShell } from "@/features/admin/components/admin-shell";
-import { TaskManager } from "@/features/admin/components/task-manager";
 import { RequireRole } from "@/features/auth/components/require-role";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -18,14 +14,22 @@ export const Route = createFileRoute("/_authenticated/admin")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: AdminHome,
+  component: AdminLayout,
 });
 
-function AdminHome() {
-  const [activeSection, setActiveSection] = useState<AdminSectionId>("overview");
+function AdminLayout() {
+  return (
+    <RequireRole roles={["admin"]}>
+      <AdminLayoutInner />
+    </RequireRole>
+  );
+}
+
+function AdminLayoutInner() {
   const [searchQuery, setSearchQuery] = useState("");
   const [taskModalOpen, setTaskModalOpen] = useState(false);
 
+  // Pending approvals badge — keep existing behaviour
   const employeesQuery = useQuery({
     queryKey: ["admin", "employees"],
     queryFn: () => adminApi.getEmployees(),
@@ -37,44 +41,21 @@ function AdminHome() {
   ).length;
 
   return (
-    <RequireRole roles={["admin"]}>
-      <AdminShell
-        activeSection={activeSection}
-        onSelectSection={setActiveSection}
-        onQuickAddTask={() => {
-          setActiveSection("tasks");
-          setTaskModalOpen(true);
-        }}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        pendingCount={pendingCount}
-      >
-        {activeSection !== "overview" ? (
-          <div className="mb-5">
-            <h1 className="font-poppins text-2xl font-bold tracking-tight text-[var(--text-main)]">
-              {ADMIN_SECTION_LABELS[activeSection]}
-            </h1>
-          </div>
-        ) : null}
-
-        {activeSection === "overview" ? (
-          <AdminOverview
-            onNavigate={setActiveSection}
-            onQuickAddTask={() => {
-              setActiveSection("tasks");
-              setTaskModalOpen(true);
-            }}
-          />
-        ) : activeSection === "tasks" ? (
-          <TaskManager
-            externalSearch={searchQuery}
-            createModalOpen={taskModalOpen}
-            onCreateModalChange={setTaskModalOpen}
-          />
-        ) : (
-          <AdminSectionView section={activeSection} />
-        )}
-      </AdminShell>
-    </RequireRole>
+    <AdminShell
+      onQuickAddTask={() => setTaskModalOpen(true)}
+      searchQuery={searchQuery}
+      onSearchChange={setSearchQuery}
+      pendingCount={pendingCount}
+    >
+      {/*
+        Each /admin/* child route renders here via <Outlet />.
+        The quick-add modal state is threaded down via context in Step 2
+        when individual route files are created.
+        For now, taskModalOpen is declared to avoid an unused-variable warning.
+      */}
+      <Outlet />
+      {/* suppress unused warning until Step 2 */}
+      {taskModalOpen && null}
+    </AdminShell>
   );
 }

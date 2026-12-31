@@ -174,7 +174,11 @@ export interface ClientItem {
   company: string;
   email: string | null;
   phone: string | null;
+  website: string | null;
+  address: string | null;
+  industry: string | null;
   status: "active" | "inactive" | "onboarding";
+  client_type: "standard" | "bdop";
   notes: string | null;
   created_at: string;
 }
@@ -202,14 +206,40 @@ export interface DepartmentItem {
 export interface ProjectItem {
   id: number;
   name: string;
+  description: string | null;
   client_id: number | null;
   client_company: string | null;
   department_id: number | null;
   department_name: string | null;
-  status: string;
+  status: "planning" | "active" | "on_hold" | "completed";
   progress: number;
   start_date: string | null;
   due_date: string | null;
+}
+
+export interface CredentialItem {
+  id: number;
+  client_id: number;
+  client_company: string;
+  label: string;
+  url: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface CredentialRevealed {
+  id: number;
+  label: string;
+  url: string | null;
+  username: string | null;
+  secret: string;
+  notes: string | null;
+}
+
+export interface ClientDependants {
+  projects: number;
+  invoices: number;
+  credentials: number;
 }
 
 export interface AttendanceItem {
@@ -283,10 +313,14 @@ export const adminApi = {
     (await api.post<ApiResponse<unknown>>(`/api/admin/tasks/${id}/comments`, { body: { comment } })).data,
 
   // Directories
-  getClients: async () => (await api.get<ApiResponse<ClientItem[]>>("/api/admin/clients")).data,
+  getClients: async (params?: { type?: string; status?: string; search?: string }) =>
+    (await api.get<ApiResponse<ClientItem[]>>("/api/admin/clients", params ? { query: params } : undefined)).data,
   createClient: async (body: Record<string, unknown>) =>
     (await api.post<ApiResponse<ClientItem>>("/api/admin/clients", { body })).data,
-  deleteClient: async (id: number) => api.delete<ApiResponse<unknown>>(`/api/admin/clients/${id}`),
+  updateClient: async (id: number, body: Record<string, unknown>) =>
+    (await api.put<ApiResponse<ClientItem>>(`/api/admin/clients/${id}`, { body })).data,
+  deleteClient: async (id: number) =>
+    api.delete<ApiResponse<ClientDependants>>(`/api/admin/clients/${id}`),
 
   getEmployees: async () => (await api.get<ApiResponse<EmployeeItem[]>>("/api/admin/employees")).data,
   approveAdmin: async (id: number) =>
@@ -299,9 +333,23 @@ export const adminApi = {
   createDepartment: async (body: { name: string; description?: string }) =>
     (await api.post<ApiResponse<DepartmentItem>>("/api/admin/departments", { body })).data,
 
-  getProjects: async () => (await api.get<ApiResponse<ProjectItem[]>>("/api/admin/projects")).data,
+  getProjects: async (params?: { client_id?: number; status?: string; search?: string }) =>
+    (await api.get<ApiResponse<ProjectItem[]>>("/api/admin/projects", params ? { query: params } : undefined)).data,
   createProject: async (body: Record<string, unknown>) =>
     (await api.post<ApiResponse<ProjectItem>>("/api/admin/projects", { body })).data,
+  updateProject: async (id: number, body: Record<string, unknown>) =>
+    (await api.put<ApiResponse<ProjectItem>>(`/api/admin/projects/${id}`, { body })).data,
+  deleteProject: async (id: number) =>
+    api.delete<ApiResponse<unknown>>(`/api/admin/projects/${id}`),
+
+  getCredentials: async (params?: { client_id?: number; search?: string }) =>
+    (await api.get<ApiResponse<CredentialItem[]>>("/api/admin/client-credentials", params ? { query: params } : undefined)).data,
+  createCredential: async (body: Record<string, unknown>) =>
+    (await api.post<ApiResponse<{ id: number; label: string }>>("/api/admin/client-credentials", { body })).data,
+  revealCredential: async (id: number) =>
+    (await api.get<ApiResponse<CredentialRevealed>>(`/api/admin/client-credentials/${id}/reveal`)).data,
+  deleteCredential: async (id: number) =>
+    api.delete<ApiResponse<unknown>>(`/api/admin/client-credentials/${id}`),
 
   getAttendance: async () =>
     (await api.get<ApiResponse<AttendanceItem[]>>("/api/admin/attendance")).data,

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, Plus, ShieldCheck, Trash2, UserX } from "lucide-react";
+import { CheckCircle2, Plus, ShieldCheck, UserX } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 
 import { adminApi } from "../admin.service";
 import type { AdminSectionId } from "../admin-nav";
+import { ClientOnboardingView } from "./client-onboarding-view";
+import { ClientsView } from "./clients-view";
+import { CredentialsView } from "./credentials-view";
+import { ProjectsView } from "./projects-view";
 
 interface AdminSectionViewProps {
   section: Exclude<AdminSectionId, "overview" | "tasks">;
@@ -15,18 +19,23 @@ interface AdminSectionViewProps {
 export function AdminSectionView({ section }: AdminSectionViewProps) {
   const qc = useQueryClient();
 
-  if (section === "clients") return <ClientsView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
+  // Phase 3 – Client Modules
+  if (section === "client-onboarding")  return <ClientOnboardingView />;
+  if (section === "clients")            return <ClientsView clientType="standard" />;
+  if (section === "bdop-clients")       return <ClientsView clientType="bdop" />;
+  if (section === "client-credentials") return <CredentialsView />;
+  if (section === "projects")           return <ProjectsView />;
+
   if (section === "employees" || section === "approvals") {
     return <EmployeesView onlyPending={section === "approvals"} onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
   }
   if (section === "departments") return <DepartmentsView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
-  if (section === "projects") return <ProjectsView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
-  if (section === "attendance") return <AttendanceView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
-  if (section === "invoices") return <InvoicesView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
+  if (section === "attendance")  return <AttendanceView  onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
+  if (section === "invoices")    return <InvoicesView    onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
   if (section === "announcements") return <AnnouncementsView onChanged={() => void qc.invalidateQueries({ queryKey: ["admin"] })} />;
-  if (section === "audit-logs") return <AuditLogsView />;
-  if (section === "reports") return <ReportsSummaryView />;
-  if (section === "settings") return <SettingsRolesView />;
+  if (section === "audit-logs")  return <AuditLogsView />;
+  if (section === "reports")     return <ReportsSummaryView />;
+  if (section === "settings")    return <SettingsRolesView />;
 
   return (
     <div className="rounded-2xl bg-[var(--surface-bg)] p-10 text-center shadow-[var(--shadow-card-soft)]">
@@ -34,69 +43,8 @@ export function AdminSectionView({ section }: AdminSectionViewProps) {
         Module ready for next phase
       </h2>
       <p className="mx-auto mt-1.5 max-w-md text-xs text-[var(--text-muted)]">
-        Full MySQL CRUD for this section will be connected in Phases 3–6 after your approval.
+        Full MySQL CRUD for this section will be connected in Phases 5–6 after your approval.
       </p>
-    </div>
-  );
-}
-
-function ClientsView({ onChanged }: { onChanged: () => void }) {
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", status: "active" });
-  const q = useQuery({ queryKey: ["admin", "clients"], queryFn: () => adminApi.getClients() });
-  const add = useMutation({
-    mutationFn: () => adminApi.createClient(form),
-    onSuccess: () => {
-      toast.success("Client added.");
-      setForm({ name: "", company: "", email: "", phone: "", status: "active" });
-      onChanged();
-    },
-    onError: (e: Error) => toast.error(e.message),
-  });
-  const del = useMutation({
-    mutationFn: (id: number) => adminApi.deleteClient(id),
-    onSuccess: () => {
-      toast.success("Client removed.");
-      onChanged();
-    },
-  });
-
-  return (
-    <div className="space-y-5">
-      <form
-        onSubmit={(e) => { e.preventDefault(); add.mutate(); }}
-        className="grid grid-cols-1 gap-3 rounded-2xl bg-[var(--surface-bg)] p-4 shadow-[var(--shadow-card-soft)] sm:grid-cols-5"
-      >
-        <input required placeholder="Contact name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-9 rounded-xl border border-[var(--border-soft)] px-3 text-xs focus:border-[var(--brand-primary)] focus:outline-hidden" />
-        <input required placeholder="Company name" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-9 rounded-xl border border-[var(--border-soft)] px-3 text-xs focus:border-[var(--brand-primary)] focus:outline-hidden" />
-        <input placeholder="Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="h-9 rounded-xl border border-[var(--border-soft)] px-3 text-xs focus:border-[var(--brand-primary)] focus:outline-hidden" />
-        <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="h-9 rounded-xl border border-[var(--border-soft)] px-3 text-xs">
-          <option value="active">Active</option>
-          <option value="onboarding">Onboarding</option>
-          <option value="inactive">Inactive</option>
-        </select>
-        <Button type="submit" size="sm" className="h-9 rounded-full bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-primary-hover)]"><Plus className="size-4" /> Add Client</Button>
-      </form>
-
-      <div className="overflow-x-auto rounded-2xl bg-[var(--surface-bg)] shadow-[var(--shadow-card-soft)]">
-        <table className="w-full text-left text-xs">
-          <thead className="border-b border-[var(--border-soft)] bg-[var(--page-tint)] text-[11px] font-bold uppercase text-[var(--text-muted)]">
-            <tr><th className="px-4 py-3">Company</th><th className="px-4 py-3">Contact</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Action</th></tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--border-soft)]">
-            {(q.data ?? []).map((c) => (
-              <tr key={c.id}>
-                <td className="px-4 py-3 font-bold text-[var(--text-main)]">{c.company}</td>
-                <td className="px-4 py-3">{c.name}</td>
-                <td className="px-4 py-3 text-[var(--text-muted)]">{c.email ?? "—"}</td>
-                <td className="px-4 py-3"><span className="rounded-full bg-[var(--brand-tint)] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--brand-primary)]">{c.status}</span></td>
-                <td className="px-4 py-3 text-right">
-                  <button type="button" onClick={() => del.mutate(c.id)} className="cursor-pointer rounded p-1.5 text-[var(--text-muted)] hover:bg-[#8E0A20]/10 hover:text-[var(--status-urgent)]"><Trash2 className="size-3.5" /></button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
     </div>
   );
 }
@@ -179,39 +127,6 @@ function DepartmentsView({ onChanged }: { onChanged: () => void }) {
             <h3 className="font-poppins text-sm font-bold text-[var(--text-main)]">{d.name}</h3>
             <p className="mt-1 text-xs text-[var(--text-muted)]">{d.description ?? "—"}</p>
             <p className="mt-3 text-xs font-semibold text-[var(--brand-primary)]">{d.task_count} tasks</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProjectsView({ onChanged }: { onChanged: () => void }) {
-  const [name, setName] = useState("");
-  const [progress, setProgress] = useState(0);
-  const q = useQuery({ queryKey: ["admin", "projects"], queryFn: () => adminApi.getProjects() });
-  const add = useMutation({
-    mutationFn: () => adminApi.createProject({ name, status: "active", progress }),
-    onSuccess: () => { toast.success("Project created."); setName(""); setProgress(0); onChanged(); },
-    onError: (e: Error) => toast.error(e.message),
-  });
-  return (
-    <div className="space-y-5">
-      <form onSubmit={(e) => { e.preventDefault(); add.mutate(); }} className="flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--surface-bg)] p-4 shadow-[var(--shadow-card-soft)]">
-        <input required placeholder="Project name" value={name} onChange={(e) => setName(e.target.value)} className="h-9 flex-1 rounded-xl border border-[var(--border-soft)] px-3 text-xs focus:border-[var(--brand-primary)] focus:outline-hidden" />
-        <label className="text-xs font-semibold text-[var(--text-muted)]">Progress {progress}%</label>
-        <input type="range" min={0} max={100} value={progress} onChange={(e) => setProgress(Number(e.target.value))} className="accent-[var(--brand-primary)]" />
-        <Button type="submit" size="sm" className="h-9 rounded-full bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-primary-hover)]"><Plus className="size-4" /> Add Project</Button>
-      </form>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {(q.data ?? []).map((p) => (
-          <div key={p.id} className="rounded-2xl bg-[var(--surface-bg)] p-5 shadow-[var(--shadow-card-soft)]">
-            <h3 className="font-poppins text-sm font-bold text-[var(--text-main)]">{p.name}</h3>
-            <p className="mt-1 text-xs text-[var(--text-muted)]">{p.client_company ?? "Internal"} · {p.department_name ?? "General"}</p>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--brand-tint)]">
-              <div className="h-full bg-[var(--brand-primary)]" style={{ width: `${p.progress}%` }} />
-            </div>
-            <p className="mt-1.5 text-[11px] font-semibold text-[var(--brand-primary)]">{p.progress}% · {p.status}</p>
           </div>
         ))}
       </div>

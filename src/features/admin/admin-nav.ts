@@ -1,7 +1,5 @@
 import {
   Activity,
-  BarChart3,
-  BookOpen,
   Briefcase,
   Building2,
   CalendarCheck2,
@@ -12,13 +10,11 @@ import {
   FolderKanban,
   KeyRound,
   LayoutDashboard,
-  LayoutGrid,
+  LogOut,
   Megaphone,
   MessageSquare,
   Package,
   Receipt,
-  Settings,
-  ShieldCheck,
   Timer,
   TrendingUp,
   UserCheck,
@@ -27,7 +23,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+// ------------------------------------------------------------------ //
+//  Section IDs — one per URL segment under /admin/*
+// ------------------------------------------------------------------ //
 export type AdminSectionId =
+  // existing
   | "overview"
   | "client-onboarding"
   | "clients"
@@ -52,110 +52,109 @@ export type AdminSectionId =
   | "announcements"
   | "approvals"
   | "audit-logs"
-  | "settings";
+  | "settings"
+  // new (Step 2 routes)
+  | "tech-projects"
+  | "task-deadline-rules"
+  | "broadcast-master"
+  | "employee-management";
 
+// ------------------------------------------------------------------ //
+//  Nav item — every item navigates to a real URL path
+// ------------------------------------------------------------------ //
 export interface AdminNavItem {
   id: AdminSectionId;
   label: string;
   icon: LucideIcon;
-  externalTo?: "/sop-rules" | "/reports" | "/client-repository";
+  /** Absolute path under /admin/… */
+  path: string;
 }
 
-export interface AdminNavGroup {
-  label: string;
-  items: AdminNavItem[];
-}
-
-export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
-  {
-    label: "A. Dashboard",
-    items: [
-      { id: "overview", label: "Dashboard", icon: LayoutDashboard },
-      { id: "reports", label: "Analytics & Reports", icon: BarChart3 },
-    ],
-  },
-  {
-    label: "B. Client Management",
-    items: [
-      { id: "client-onboarding", label: "Client Onboarding", icon: UserPlus },
-      { id: "clients", label: "Client Directory", icon: Building2 },
-      { id: "bdop-clients", label: "BDOP Clients", icon: Briefcase },
-      { id: "client-credentials", label: "Client Credentials", icon: KeyRound },
-      { id: "projects", label: "Client Projects", icon: FolderKanban },
-    ],
-  },
-  {
-    label: "C. Billing & Finance",
-    items: [
-      { id: "packages", label: "Packages", icon: Package },
-      { id: "quotations", label: "Quotations", icon: FileSpreadsheet },
-      { id: "invoices", label: "Invoices", icon: Receipt },
-      { id: "software-payments", label: "Software Payments", icon: CreditCard },
-    ],
-  },
-  {
-    label: "D. Tasks & Planning",
-    items: [
-      { id: "tasks", label: "Task Manager", icon: ClipboardList },
-      { id: "daily-planner", label: "Daily Planner", icon: CalendarClock },
-      { id: "overview", label: "SOP & Rules", icon: BookOpen, externalTo: "/sop-rules" },
-    ],
-  },
-  {
-    label: "E. Employees & Time",
-    items: [
-      { id: "employees", label: "Employee Management", icon: Users },
-      { id: "employee-status", label: "Employee Status", icon: UserCheck },
-      { id: "departments", label: "Departments", icon: Building2 },
-      { id: "attendance", label: "Attendance Records", icon: CalendarCheck2 },
-      { id: "time-manager", label: "Time Manager", icon: Timer },
-      { id: "employee-workspaces", label: "Employee Workspaces", icon: LayoutGrid },
-    ],
-  },
-  {
-    label: "F. Communication & Performance",
-    items: [
-      { id: "chat", label: "Chat", icon: MessageSquare },
-      { id: "performance", label: "Performance", icon: TrendingUp },
-      { id: "announcements", label: "Announcements", icon: Megaphone },
-    ],
-  },
-  {
-    label: "G. Administration",
-    items: [
-      { id: "approvals", label: "Admin Approvals", icon: UserCheck },
-      { id: "audit-logs", label: "Audit Logs", icon: Activity },
-      { id: "settings", label: "System & Roles", icon: Settings },
-    ],
-  },
+// ------------------------------------------------------------------ //
+//  19 main nav items — exact order from brief
+// ------------------------------------------------------------------ //
+export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
+  { id: "overview",             label: "Dashboard",           icon: LayoutDashboard, path: "/admin"                   },
+  { id: "client-onboarding",    label: "Client Onboarding",   icon: UserPlus,        path: "/admin/client-onboarding" },
+  { id: "bdop-clients",         label: "BDOP Clients",         icon: Briefcase,       path: "/admin/bdop-clients"      },
+  { id: "client-credentials",   label: "Client Credentials",  icon: KeyRound,        path: "/admin/client-credentials"},
+  { id: "packages",             label: "Packages",            icon: Package,         path: "/admin/packages"          },
+  { id: "quotations",           label: "Quotations",          icon: FileSpreadsheet, path: "/admin/quotations"        },
+  { id: "invoices",             label: "Invoice",             icon: Receipt,         path: "/admin/invoices"          },
+  { id: "software-payments",    label: "Software Payments",   icon: CreditCard,      path: "/admin/software-payments" },
+  { id: "tasks",                label: "Tasks Assign",        icon: ClipboardList,   path: "/admin/tasks-assign"      },
+  { id: "daily-planner",        label: "Daily Planner",       icon: CalendarClock,   path: "/admin/daily-planner"     },
+  { id: "employee-status",      label: "Employee Status",     icon: UserCheck,       path: "/admin/employee-status"   },
+  { id: "chat",                 label: "Chat",                icon: MessageSquare,   path: "/admin/chat"              },
+  { id: "performance",          label: "Performance",         icon: TrendingUp,      path: "/admin/performance"       },
+  { id: "employee-management",  label: "Employee Management", icon: Users,           path: "/admin/employee-management"},
+  { id: "time-manager",         label: "Time Manager",        icon: Timer,           path: "/admin/time-manager"      },
+  { id: "employee-workspaces",  label: "Employee Workspace",  icon: Building2,       path: "/admin/employee-workspace" },
+  { id: "tech-projects",        label: "Tech Projects",       icon: FolderKanban,    path: "/admin/tech-projects"     },
+  { id: "task-deadline-rules",  label: "Task Deadline Rules", icon: CalendarCheck2,  path: "/admin/task-deadline-rules"},
+  { id: "broadcast-master",     label: "Broadcast Master",    icon: Megaphone,       path: "/admin/broadcast-master"  },
 ];
 
+// ------------------------------------------------------------------ //
+//  Bottom pinned items — always visible at the foot of the sidebar
+// ------------------------------------------------------------------ //
+export interface AdminBottomItem {
+  label: string;
+  icon: LucideIcon;
+  path?: string;         // set for Workspace link
+  isLogout?: boolean;    // set for Logout
+}
+
+export const ADMIN_BOTTOM_ITEMS: readonly AdminBottomItem[] = [
+  { label: "Workspace", icon: Activity, path: "/" },
+  { label: "Logout",    icon: LogOut,   isLogout: true },
+];
+
+// ------------------------------------------------------------------ //
+//  Human-readable labels (used in the page <h1>)
+// ------------------------------------------------------------------ //
 export const ADMIN_SECTION_LABELS: Record<AdminSectionId, string> = {
-  overview: "Command Center Overview",
-  "client-onboarding": "Client Onboarding",
-  clients: "Client Directory",
-  "bdop-clients": "BDOP Clients",
-  "client-credentials": "Client Credentials",
-  projects: "Client Projects",
-  packages: "Packages",
-  quotations: "Quotations",
-  invoices: "Invoices",
-  "software-payments": "Software Payments",
-  tasks: "Task Manager",
-  "daily-planner": "Daily Planner",
-  "employee-status": "Employee Status",
-  chat: "Internal Chat",
-  performance: "Team Performance",
-  employees: "Employee Management",
-  departments: "Departments",
-  attendance: "Attendance Records",
-  "time-manager": "Time Manager",
-  "employee-workspaces": "Employee Workspaces",
-  reports: "Analytics & Reports",
-  announcements: "Announcements",
-  approvals: "Admin Approvals",
-  "audit-logs": "Audit Logs",
-  settings: "System & Roles",
+  overview:              "Command Center Overview",
+  "client-onboarding":   "Client Onboarding",
+  clients:               "Client Directory",
+  "bdop-clients":        "BDOP Clients",
+  "client-credentials":  "Client Credentials",
+  projects:              "Client Projects",
+  packages:              "Packages",
+  quotations:            "Quotations",
+  invoices:              "Invoice",
+  "software-payments":   "Software Payments",
+  tasks:                 "Tasks Assign",
+  "daily-planner":       "Daily Planner",
+  "employee-status":     "Employee Status",
+  chat:                  "Chat",
+  performance:           "Performance",
+  employees:             "Employees",
+  departments:           "Departments",
+  attendance:            "Attendance Records",
+  "time-manager":        "Time Manager",
+  "employee-workspaces": "Employee Workspace",
+  reports:               "Analytics & Reports",
+  announcements:         "Announcements",
+  approvals:             "Admin Approvals",
+  "audit-logs":          "Audit Logs",
+  settings:              "System & Roles",
+  "tech-projects":       "Tech Projects",
+  "task-deadline-rules": "Task Deadline Rules",
+  "broadcast-master":    "Broadcast Master",
+  "employee-management": "Employee Management",
 };
 
-export { ShieldCheck };
+// ------------------------------------------------------------------ //
+//  Derive active section ID from a pathname like "/admin/tasks-assign"
+// ------------------------------------------------------------------ //
+export function sectionFromPath(pathname: string): AdminSectionId {
+  const segment = pathname.replace(/^\/admin\/?/, "").split("/")[0] ?? "";
+  const match = ADMIN_NAV_ITEMS.find((item) => item.path === `/admin/${segment}` || item.path === pathname);
+  if (match) return match.id;
+  if (!segment || segment === "") return "overview";
+  return "overview";
+}
+
+// Re-export for any legacy import that expects this named export
+export { Activity as ShieldCheck } from "lucide-react";

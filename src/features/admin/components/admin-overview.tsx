@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
   AlertTriangle,
   ArrowRight,
@@ -26,11 +27,13 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-context";
 
 import { adminApi } from "../admin.service";
-import type { AdminSectionId } from "../admin-nav";
+import { ADMIN_NAV_ITEMS } from "../admin-nav";
 
+// AdminOverview is now self-contained — navigation uses the router directly.
+// Props kept for backward-compat but no longer required from parent.
 interface AdminOverviewProps {
-  onNavigate: (section: AdminSectionId) => void;
-  onQuickAddTask: () => void;
+  onNavigate?: (section: string) => void;
+  onQuickAddTask?: () => void;
 }
 
 const STATUS_BADGE: Record<string, string> = {
@@ -51,8 +54,19 @@ function formatInr(amount: number): string {
   return `₹${Number(amount || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 }
 
-export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps) {
+export function AdminOverview({ onQuickAddTask }: AdminOverviewProps) {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  function goTo(sectionId: string) {
+    const item = ADMIN_NAV_ITEMS.find((i) => i.id === sectionId);
+    if (item) void navigate({ to: item.path as any });
+  }
+
+  function handleQuickAdd() {
+    if (onQuickAddTask) onQuickAddTask();
+    else goTo("tasks");
+  }
   const query = useQuery({
     queryKey: ["admin", "dashboard"],
     queryFn: () => adminApi.getDashboard(),
@@ -173,7 +187,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
           <div className="flex flex-wrap gap-2.5">
             <Button
               type="button"
-              onClick={onQuickAddTask}
+              onClick={handleQuickAdd}
               className="rounded-full bg-white font-semibold text-[var(--brand-primary)] hover:bg-[var(--brand-tint)]"
             >
               + Create Task
@@ -181,7 +195,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
             <Button
               type="button"
               variant="outline"
-              onClick={() => onNavigate("tasks")}
+              onClick={() => goTo("tasks")}
               className="rounded-full border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"
             >
               Open Task Manager <ArrowRight className="size-4" />
@@ -198,7 +212,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
             <button
               key={kpi.label}
               type="button"
-              onClick={() => onNavigate(kpi.section)}
+              onClick={() => goTo(kpi.section)}
               className="group flex cursor-pointer items-center justify-between rounded-2xl bg-[var(--surface-bg)] p-5 text-left shadow-[var(--shadow-card-soft)] transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="min-w-0">
@@ -225,7 +239,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
             </h2>
             <button
               type="button"
-              onClick={() => onNavigate("performance")}
+              onClick={() => goTo("performance")}
               className="cursor-pointer text-[11px] font-semibold text-[var(--brand-primary)] hover:underline"
             >
               View all
@@ -282,7 +296,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
             </div>
             <button
               type="button"
-              onClick={() => onNavigate("daily-planner")}
+              onClick={() => goTo("daily-planner")}
               className="cursor-pointer text-[11px] font-semibold text-[var(--brand-primary)] hover:underline"
             >
               Manage
@@ -329,7 +343,7 @@ export function AdminOverview({ onNavigate, onQuickAddTask }: AdminOverviewProps
             </h2>
             <button
               type="button"
-              onClick={() => onNavigate("audit-logs")}
+              onClick={() => goTo("audit-logs")}
               className="cursor-pointer text-[11px] font-semibold text-[var(--brand-primary)] hover:underline"
             >
               Audit log
